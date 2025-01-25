@@ -1,4 +1,4 @@
-## **문제 발생**
+## **🚨 문제 발생**
 
 Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다음과 같은 문제가 발생:
 
@@ -10,7 +10,7 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
 3. **`PageResponse` 처리 문제**:
     - `PageResponse`의 제네릭 타입 `T`(e.g., `PointHistoryResponse`)를 Jackson이 인식하지 못해 직렬화/역직렬화가 실패
 
-## **해결 과정**
+## **💻 해결 과정**
 
 ### 1. `LocalDateTime` 배열 형식 직렬화 문제 해결
 
@@ -78,13 +78,13 @@ Redis를 사용하여 포인트 내역 조회를 캐싱하는 과정에서 다�
 - **결과**:
     - `PageResponse`의 직렬화 및 역직렬화 문제 해결
 
-## **최종 해결**
+## **🔍 최종 해결**
 
 1. **직렬화 및 역직렬화 설정**:
     - `Jackson2JsonRedisSerializer`로 DTO 타입 명시
     - `PageResponseSerializer`를 추가해 `PageResponse`의 직렬화/역직렬화 문제 해결
 
-## **결론**
+## **✨ 결론**
 
 - 제네릭 타입 직렬화/역직렬화에는 Jackson의 기본 설정만으로는 부족하며, 커스텀 Serializer가 필요
     
