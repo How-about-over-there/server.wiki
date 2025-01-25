@@ -1,6 +1,6 @@
-### **Kafka Exporter 초기화 문제 및 트러블슈팅**
+### 🔆**Kafka Exporter 초기화 문제 및 트러블슈팅**
 
-### **1. 문제 정의**
+### 🔆**1. 문제 정의**
 
 - **현상**: Kafka Exporter가 Kafka 브로커를 찾지 못해 **종료(Crash)** 되는 문제가 발생.
 - **상황**: `docker-compose`의 `depends_on` 설정으로 Kafka와의 의존성을 정의했음에도 문제가 발생.
@@ -8,7 +8,7 @@
 
 ---
 
-### **2. 원인 분석**
+### 🔆**2. 원인 분석**
 
 - Kafka Exporter는 Kafka 브로커가 **완전히 초기화**되고 네트워크 통신이 가능한 상태에서만 정상적으로 동작.
 - Kafka 브로커가 초기화되기 전에 Kafka Exporter가 시작되면서, 브로커를 찾지 못해 연결 실패 및 종료 발생.
@@ -16,7 +16,7 @@
 
 ---
 
-### **3. 해결 방안: Healthcheck 설정 도입**
+### 🔆**3. 해결 방안: Healthcheck 설정 도입**
 
 - Kafka 컨테이너에 **healthcheck**를 추가하여, 브로커가 준비된 상태(포트 열림 및 통신 가능 여부)를 주기적으로 확인.
 - Kafka Exporter는 Kafka의 health 상태를 확인한 후에만 실행되도록 설정.
@@ -47,7 +47,8 @@
     ```
     
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/517ba6ab-038c-40b6-b621-cb45e014640b/image.png)
+![image (3)](https://github.com/user-attachments/assets/9e4d0a6a-fe63-487a-ab7d-887002d3b614)
+
 
 ### 에러가 났던 이유는? Kafka에도 healthcheck 상태를 설정해줘야 된다!!
 
@@ -65,9 +66,10 @@
 
 ### Healthy상태 확인 되면 자동으로 Kafka exporter가 시작하는 것 확인
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/368d8586-60df-4285-bbf7-5423345ec22a/image.png)
+![image (4)](https://github.com/user-attachments/assets/e5749e6a-1a1d-4a82-9a34-61f17c3cae60)
 
-### 해결 & 결과
+
+### 🔆해결 & 결과
 
 - **문제 해결**: Kafka Exporter가 Kafka 브로커 초기화 완료 후 실행되도록 보장하여 연결 실패 및 종료 문제 해결.
 - **시스템 안정성 향상**: 의존 컨테이너의 상태를 정확히 파악함으로써, Kafka Exporter와 Kafka 간의 **서비스 초기화 신뢰성** 강화.
