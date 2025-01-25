@@ -4,8 +4,7 @@
 
 1. **로그 중심 모니터링**:
     - ELK는 주로 **로그 데이터를 처리하고 분석하는 데 강력**합니다. Kafka consumer의 **로그 데이터를 수집하고, 검색 및 분석하는 데 유리**
-    - Kafka consumer의 lag이 기록된 로그 메시지나 오류 메시지를 Kibana에서 **직관적으로 시각화가능**
-    - Kafka consumer의 lag이 기록된 로그 메시지나 오류 메시지를 Kibana에서 **직관적으로 시각화**
+    - Kafka consumer의 lag이 기록된 로그 메시지나 오류 메시지를 Kibana에서 **직관적으로 시각화 가능**
 
 ### **단점**:
 
@@ -37,9 +36,9 @@
 ### **Prometheus + Grafana + Loki** 선택 이유
 
 <aside>
-💡
+ 
 
-**Prometheus + Grafana + Loki를 선택한 이유는 쿠폰 발급 API를 개발하며** 현재 Consumer lag를 실시간으로 시각화 한 것을 통해 모니터링하고 성능 최적화를 하고 있기에 선택하였습니다.
+ 💡**Prometheus + Grafana + Loki를 선택한 이유는 쿠폰 발급 API를 개발하며** 현재 Consumer lag를 실시간으로 시각화 한 것을 통해 모니터링하고 성능 최적화를 하고 있기에 선택하였습니다.
 
 </aside>
 
