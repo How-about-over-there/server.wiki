@@ -1,4 +1,4 @@
-### 문제 상황
+### 🔆문제 상황
 
 Consumer에서 역직렬화 할때 에러 발생
 
@@ -38,7 +38,7 @@ Consumer에서 역직렬화 할때 에러 발생
 
 ---
 
-### 의사결정 중반부
+### 🔆의사결정 중반부
 
 - String 형식으로 받고 objectMapper.readvalue로 일단 해결된 코드
     
@@ -53,9 +53,9 @@ Consumer에서 역직렬화 할때 에러 발생
     
 
 <aside>
-💡
 
-그러나 BatchListener설정을 통해 List로 받으며 각 메시지를 개별적으로 `ObjectMapper`로 처리(`readValue`)하면 성능에 영향 확인.
+
+💡그러나 BatchListener설정을 통해 List로 받으며 각 메시지를 개별적으로 `ObjectMapper`로 처리(`readValue`)하면 성능에 영향 확인.
 
 특히 메시지가 많거나 메시지 처리량이 높은 경우, 각 메시지에 대해 반복적으로 JSON 직렬화/역직렬화를 수행하는 것은 **CPU와 메모리 리소스를 낭비하는 문제 발생**
 
@@ -79,7 +79,7 @@ Listener에서 → service를 호출할때 String형 메시지를 지속적으�
 
 ---
 
-### 해결
+### 🔆해결
 
 - CouponIssueDto 객체 list로 받아 service 호출
     
@@ -94,9 +94,9 @@ Listener에서 → service를 호출할때 String형 메시지를 지속적으�
     
 
 <aside>
-💡
 
-같은 Service에서 무제한 쿠폰 발급, 선착순 쿠폰 발급 API에서 사용되는 데이터가 같기에 객체로 받아 사용했습니다.
+
+💡같은 Service에서 무제한 쿠폰 발급, 선착순 쿠폰 발급 API에서 사용되는 데이터가 같기에 객체로 받아 사용했습니다.
 
 **CPU와 메모리 리소스를 낭비하는 문제 해결, 필요없는** throws JsonProcessingException 삭제
 
