@@ -1,9 +1,9 @@
-## 문제상황
+## 🔆문제상황
 
 <aside>
-💡
 
-Redis **데이터 정합성**과 **원자성** 보장으로 동시성 문제 해결한 줄 알았지만 대량의 요청을 동시에 전송하는 경우 동시성 문제가 다시 발생
+
+💡Redis **데이터 정합성**과 **원자성** 보장으로 동시성 문제 해결한 줄 알았지만 대량의 요청을 동시에 전송하는 경우 동시성 문제가 다시 발생
 
 </aside>
 
@@ -26,13 +26,13 @@ Redis **데이터 정합성**과 **원자성** 보장으로 동시성 문제 해
 
 ### jmeter test → 최대 발급 수량 3개, 쓰레드 1000개 lamp up 1, loop 1
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/cf245624-7058-4162-8dc5-2442e1114c50/image.png)
+![image (7)](https://github.com/user-attachments/assets/931d2099-4791-480a-8165-182faa54e2b2)
 
 ---
 
 ### **수정 전 코드를 보면 수량 감소, 증가, 중복 체크 등 코드가 분리되어 있는데 멀티 쓰레드로 Redis 호출 시 Race Condition 문제 발생**
 
-## 수정 전 코드
+## 🔆수정 전 코드
 
 ### 현재 코드는 다 나눠져 있다.
 
@@ -109,7 +109,7 @@ Redis **데이터 정합성**과 **원자성** 보장으로 동시성 문제 해
     ```
     
 
-## 해결방안
+## 🔆해결방안
 
 ### **Java 기반 동시성 제어**
 
@@ -182,14 +182,14 @@ Redis **데이터 정합성**과 **원자성** 보장으로 동시성 문제 해
 
 ---
 
-### 동시성 문제, 순서보장 해결 → `*Jmeter Test*`
+### 🔆동시성 문제, 순서보장 해결 → `*Jmeter Test*`
 
 ### 쿠폰 최대발급 수량 1개, 1000개의 쓰레드 동시요청 상황(에러율 99.99%)
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/c55aa83c-df6b-4ec0-b65a-9edd40a2772f/9ea1d3de-37a4-4f82-aad8-60a62857ed93.png)
+![image (8)](https://github.com/user-attachments/assets/37e04d47-6182-4486-8fc5-160ab080c4a3)
 
 ### DB(1개만 발급 된 것 확인)
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/20684f28-21b0-4357-8b04-aec4dfb12bd2/image.png)
+![image (9)](https://github.com/user-attachments/assets/46df3650-3e1a-410f-aaff-a774e3761d94)
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/6fa175aa-a9ee-44cd-a9e5-03ea9474e3fe/image.png)
+![image (10)](https://github.com/user-attachments/assets/b9bf9c5a-8a45-461c-a4f2-aac6821a7fcb)
