@@ -70,8 +70,9 @@
 
 ### factory 메서드(thread 1000개, lamp up 1, loop 1) ThroughPut 206.1/sec
 
-![스크린샷 2025-01-13 212717.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/02bc84a7-fa60-408e-a3e3-585c8d08ee41/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-13_212717.png)
+![스크린샷 2025-01-13 212717](https://github.com/user-attachments/assets/b16da128-b89d-4170-8009-f3597a68ff62)
+
 
 ### mapstruct (thread 1000개, lamp up 1, loop 1) ThroughPut 202.3/sec
 
-![스크린샷 2025-01-13 213345.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/249bf0be-3821-4e7d-89e2-6a8a7274c948/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-13_213345.png)
+![스크린샷 2025-01-13 213345](https://github.com/user-attachments/assets/e206bb30-c14a-4f12-a26b-e81f62323ea4)
