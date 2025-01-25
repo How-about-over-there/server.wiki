@@ -1,6 +1,5 @@
-`before&after 캡쳐본 / 개선된 수치 / 개선방법 / 의사결정 과정`
 
-### 문제발생
+### 🔆문제발생
 
 Kafka를 기술적 의사결정을 통해 선택하며 개발하면서 Jmeter로 자동 커밋일때 비동기 처리로 요청응답은 빠르게 처리 되었으나 RDBMS의 병목이 있었으며 10만개의 데이터가 맞춰지는데 약 20분 이상이 소요되었다.
 
@@ -8,22 +7,22 @@ Kafka를 기술적 의사결정을 통해 선택하며 개발하면서 Jmeter로
 
 **Consumer lag 문제였다. Consumer Group**이 특정 토픽의 메시지를 처리하는 속도가 **Producer**가 메시지를 생성하는 속도를 따라잡지 못할 때 발생하면서 이로 인해 Consumer Group이 처리해야 할 **오프셋의 차이**가 누적되며 지연(lag)이 발생하고 Rebalancing 때문 성능 저하 문제도 있었다.
 
-### Consumer lag 증가 시 발생하는 문제
+### 🔆Consumer lag 증가 시 발생하는 문제
 
 - **실시간성 손실**: 데이터를 소비해야 할 애플리케이션에서 실시간으로 처리가 불가능.
 - **데이터 유실 위험**: 메시지의 Retention Time(기본 7일)을 초과하면 데이터가 삭제될 위험.
 - **시스템 장애**: Consumer가 Lag을 따라잡으려 할 때 리소스가 과도하게 소모되어 추가적인 문제가 발생할 가능성.
 
-### 모니터링 도입(Promethues + Grafana)
+### ✨모니터링 도입(Promethues + Grafana)
 
 정확한 병목 지점과 분석을 위하여 Consumer lag를 모니터링 하기 위해 Promethues, Grafana를 도입하였다.
 
-### Before - 수동 커밋으로 변경
+### 🔆Before - 수동 커밋으로 변경 & 하나씩 처리
 
 <aside>
-💡
 
-Test가 너무 오래걸려 끊어 버렸다.
+
+💡Test가 너무 오래걸려 끊어 버렸다.
 
 </aside>
 
@@ -33,23 +32,23 @@ Test가 너무 오래걸려 끊어 버렸다.
     
     ### 27000개 정도에 1분 13초 소요, ThroughPut 379.0/sec
     
-    ![스크린샷 2025-01-15 173350.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/8c48f793-9097-438a-9f13-33b011b8fbd1/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-15_173350.png)
+    ![스크린샷 2025-01-15 173350](https://github.com/user-attachments/assets/4914e599-46ba-4af4-9b77-bbd05cf14985)
     
-    ### Consumer lag(17:32:45 ~ 17:42:00 약 10분이 지났었을때 끝나지 않았다.
+    ### Consumer lag(17:32:45 ~ 17:42:00.. 약 10분이 지났었을때 끝나지 않았다.
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/92e5f857-ed76-4813-891c-dc47e9b6c558/image.png)
+   ![image](https://github.com/user-attachments/assets/8e8494cd-9d11-4794-97f6-cd437480db8c)
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/4453e919-05d6-48eb-b6a7-3950ae28adeb/image.png)
+    ![image (1)](https://github.com/user-attachments/assets/bf035fff-1f45-4d05-aecd-6e4f8a3249e0)
     
 - 수동 커밋으로 바꾼 후 Jmeter test, 10만개 2분 4초 소요, 808.1/sec, Consumer lag 약 20분 소요
     
     ### ThroughPut 808.1/sec
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/bb725e36-5a93-4aa6-9fa4-0fa657f23ab2/image.png)
+    ![image (2)](https://github.com/user-attachments/assets/a03b2dab-bf01-4f7b-9a3a-956f2bcc2dde)
     
-    ### Consumer lag (20:45 ~ 약 20분 소요
+    ### Consumer lag (20:45 ~ 약 20분 소요)
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/db559b2e-f9bc-4439-8078-1c7a9a29fc3f/image.png)
+    ![image (3)](https://github.com/user-attachments/assets/93d28727-74ac-4664-b6e2-aeb957fd8a62)
     
 
 ### 선착순 쿠폰 test - 쓰레드 1000, Ramp-up Period 1, Loop count 13 → 13000개 기준
@@ -58,23 +57,23 @@ Test가 너무 오래걸려 끊어 버렸다.
     
     ### ThroughPut 534.3/sec
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/ca60e3ab-4d35-483c-8b61-732ca21dad99/image.png)
+    ![image (4)](https://github.com/user-attachments/assets/e7d52a2e-b20c-4d8d-b419-ebdf2ba86574)
     
     ### Consumer lag(22:27:30 ~ 22:30:15 → 2분 45초 소요)
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/729490e7-c749-409f-9071-36a4a9b6dbdb/image.png)
+    ![image (5)](https://github.com/user-attachments/assets/bc9d3330-000c-4359-ae46-d16e4c69219d)
     
 
 <aside>
-💡
 
-최대 발급 수량은 9950개로 test해 의도한 에러율 23% 
+
+💡최대 발급 수량은 9950개로 test해 의도한 에러율 23% 
 
 Consumer lag(22:27:30 ~ 22:30:15 → 2분 45초 소요)
 
 </aside>
 
-### After
+### 🔆After
 
 ### 무제한 쿠폰 test - number : 1000, Ramp-up : 1, Loop Count : 100  - 10만개 기준
 
@@ -82,25 +81,25 @@ Consumer lag(22:27:30 ~ 22:30:15 → 2분 45초 소요)
     
     ### ThroughPut 1300.8/sec
     
-    ![스크린샷 2025-01-20 231257.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/16ef92db-fcf8-4304-b9e9-ae51bfd99e83/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-20_231257.png)
+    ![스크린샷 2025-01-20 231257](https://github.com/user-attachments/assets/d2cab8bf-138d-4348-b7d5-699a61f2f810)
     
     ### Response Time ms
     
-    ![스크린샷 2025-01-20 231324.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/8756dbea-2781-4be1-9c97-6d604c4cd376/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-20_231324.png)
+    ![스크린샷 2025-01-20 231324](https://github.com/user-attachments/assets/76f5a622-b4e5-42a5-b920-21952f1bf249)
     
     ### TPS
     
-    ![스크린샷 2025-01-20 231338.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/8bec7b7c-569f-41a0-9c14-85da80d23531/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-20_231338.png)
+    ![스크린샷 2025-01-20 231338](https://github.com/user-attachments/assets/5b2c9ba9-e63d-416b-a117-da596182e643)
     
     ### 23:11:15 ~ 23:13:00 → Consumer lag 1분 45초 소요
     
-    ![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/ba35eb98-0dae-4016-883f-84deab811387/image.png)
+    ![image (6)](https://github.com/user-attachments/assets/b3a3ddb4-5b20-4d85-9613-afc618b6905a)
     
 
 <aside>
-💡
 
-23:11:15 ~ 23:13:00 → Consumer lag 1분 45초 소요
+
+💡23:11:15 ~ 23:13:00 → Consumer lag 1분 45초 소요
 
 </aside>
 
@@ -113,32 +112,32 @@ Consumer lag(22:27:30 ~ 22:30:15 → 2분 45초 소요)
     
     ### ThroughPut 1076.6/sec
     
-    ![스크린샷 2025-01-20 233930.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/d412fda6-85ec-49b3-abc8-7303a14b6005/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-20_233930.png)
+    ![스크린샷 2025-01-20 233930](https://github.com/user-attachments/assets/b1416637-0b96-47ab-9321-b02ccfef8844)
     
     ### Response times ms
     
-    ![스크린샷 2025-01-20 233955.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/6f3b60d2-4683-4471-85de-bd0e0ee02adc/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-20_233955.png)
+    ![스크린샷 2025-01-20 233955](https://github.com/user-attachments/assets/dd095cec-82ed-48a9-a917-44c432620f4b)
     
     ### TPS
     
-    ![스크린샷 2025-01-20 234008.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/12c68026-d255-4098-9519-7bb33153e948/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-20_234008.png)
+    ![스크린샷 2025-01-20 234008](https://github.com/user-attachments/assets/986e2dfe-8b56-49d1-aac8-722c869ef0e1)
     
     ### Consumer lag(23:39:00 ~ 23:39:30) 30초 소요
     
-    ![스크린샷 2025-01-20 234030.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/d8ab7594-4688-4475-ad96-91f4f36355a6/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2025-01-20_234030.png)
+    ![스크린샷 2025-01-20 234030](https://github.com/user-attachments/assets/38a8dde8-9632-4285-9f9b-41cbd09f5978)
     
 
 <aside>
-💡
 
-최대발급 수량 9950개, 13000개 발급요청 → 에러 23.46% 의도한 에러
+
+💡최대발급 수량 9950개, 13000개 발급요청 → 에러 23.46% 의도한 에러
 
 </aside>
 
 - **응답 속도**: **534.3/sec → 1076.6/sec**로 **약 101.47% 향상** (처리량이 약 **2배** 증가).
 - **Consumer lag 시간**: **2분 45초 → 30초**로 **약 81.82% 감소**.
 
-### 개선방법
+### 🔆개선방법
 
 - **수동 커밋, Kafka 설정 - 데이터 손실 및 중복 처리 문제를 방지**
     
@@ -166,7 +165,7 @@ Consumer lag(22:27:30 ~ 22:30:15 → 2분 45초 소요)
     - Redis의 Lua Script는 서버 측에서 실행되므로 작업이 **원자적으로 처리되어** 데이터 무결성을 유지하며 동시에 응답 속도를 향상시킬 수 있었습니다.
     - Lua Script로 여러 단계의 작업을 하나의 스크립트로 작성해 **개별적으로 호출해야 하는 여러 서비스 로직을 하나로 통합했으며**, 코드 구조가 단순화되고 클린 코드 작성을 하는 좋은 점이 생겼습니다.
 
-### 코드
+### 🔆코드
 
 - **BatchListener, 병렬처리 설정 코드**
     
@@ -250,7 +249,7 @@ Consumer lag(22:27:30 ~ 22:30:15 → 2분 45초 소요)
     ```
     
 
-### 의사 결정 과정
+### 🔆의사 결정 과정
 
 ### **1. 문제 정의: Consumer Lag으로 인한 응답 지연**
 
@@ -313,7 +312,7 @@ Consumer lag(22:27:30 ~ 22:30:15 → 2분 45초 소요)
 
 ---
 
-### **문제**: Consumer Lag으로 인한 실시간성 저하와 시스템 성능 문제.
+### 🔆**해결방안**: Consumer Lag으로 인한 실시간성 저하와 시스템 성능 문제 해결방안
 
 1. **Throughput 개선**: 병렬 처리, Batch 처리, Bulk Insert를 통해 **처리 속도가  증가**.
 2. **Consumer Lag 최소화**: 수동 커밋 및 성능 최적화를 통해 **실시간 응답** 제공.
@@ -324,8 +323,8 @@ Consumer lag(22:27:30 ~ 22:30:15 → 2분 45초 소요)
 ---
 
 <aside>
-💡
 
-**결과**: **빠른 응답 시간 보장, 데이터 정합성 유지, 시스템 성능 최적화**를 달성.
+
+💡**결과**: **빠른 응답 시간 보장, 데이터 정합성 유지, 시스템 성능 최적화**를 달성.
 
 </aside>
