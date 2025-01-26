@@ -3,8 +3,10 @@
 <body>
   <h2>1. 코드 컨벤션</h2>
   
-  <h3>1.1 패키지 구조</h3>
-  <pre><code class="language-java">
+  <h3>1.1 패키지 구조 규칙</h3>
+  <details>
+    <summary>패키지 구조 예시</summary>
+    <pre><code class="language-java">
 ├── ReservationApplication.java
 ├── application
 │   ├── dto
@@ -50,7 +52,8 @@
     │   └── ReservationController.java
     └── docs
         └── ReservationControllerDocs.java
-  </code></pre>
+    </code></pre>
+  </details>
   
   <h3>1.2 네이밍 규칙</h3>
   <ul>
