@@ -120,9 +120,11 @@
         </tr>
       </thead>
       <tbody>
+        <tr><td colspan="3"><strong>5001: Lodge Error</strong></td></tr>
         <tr><td>NOT_FOUND</td><td>5001</td><td>일치하는 숙소 정보를 찾을 수 없습니다.</td></tr>
         <tr><td>NOT_FOUND</td><td>5002</td><td>일치하는 숙소 규칙 정보를 찾을 수 없습니다.</td></tr>
         <tr><td>CONFLICT</td><td>5003</td><td>같은 이름의 숙소가 이미 존재합니다.</td></tr>
+        <tr><td colspan="3"><strong>5100: LodgeDate Error</strong></td></tr>
         <tr><td>NOT_FOUND</td><td>5100</td><td>일치하는 숙소 날짜를 찾을 수 없습니다.</td></tr>
         <tr><td>BAD_REQUEST</td><td>5101</td><td>시작 날짜는 현재 날짜 이후여야 합니다.</td></tr>
         <tr><td>BAD_REQUEST</td><td>5102</td><td>시작 날짜는 종료 날짜보다 이전이어야 합니다.</td></tr>
@@ -131,12 +133,14 @@
         <tr><td>BAD_REQUEST</td><td>5105</td><td>시작 날짜는 현재 날짜로부터 1년 이내여야 합니다.</td></tr>
         <tr><td>BAD_REQUEST</td><td>5106</td><td>해당 기간에 생성된 날짜가 이미 존재합니다.</td></tr>
         <tr><td>CONFLICT</td><td>5107</td><td>예약 불가능한 날짜가 존재합니다.</td></tr>
-        <tr><td>CONFLICT</td><td>5108</td><td>이미 해당 상태로 변경된 날짜입니다.</td></tr>
-        <tr><td>BAD_REQUEST</td><td>5109</td><td>상태 타입이 유효하지 않습니다.</td></tr>
-        <tr><td>CONFLICT</td><td>5110</td><td>예약된 날짜는 삭제할 수 없습니다.</td></tr>
+        <tr><td>CONFLICT</td><td>5107</td><td>이미 해당 상태로 변경된 날짜입니다.</td></tr>
+        <tr><td>BAD_REQUEST</td><td>5108</td><td>상태 타입이 유효하지 않습니다.</td></tr>
+        <tr><td>CONFLICT</td><td>5109</td><td>예약된 날짜는 삭제할 수 없습니다.</td></tr>
+        <tr><td colspan="3"><strong>5500: Service Common</strong></td></tr>
         <tr><td>FORBIDDEN</td><td>5501</td><td>해당 숙소의 관리자만 접근 가능합니다.</td></tr>
         <tr><td>BAD_REQUEST</td><td>5500</td><td>지원하지 않는 정렬 방식입니다.</td></tr>
         <tr><td>INTERNAL_SERVER_ERROR</td><td>5502</td><td>이미지 업로드에 실패했습니다.</td></tr>
+        <tr><td colspan="3"><strong>Redis Lock Error</strong></td></tr>
         <tr><td>CONFLICT</td><td>5503</td><td>현재 처리 중인 리소스가 있습니다. 잠시 후 다시 시도해주세요.</td></tr>
         <tr><td>INTERNAL_SERVER_ERROR</td><td>5504</td><td>Lock 획득 중 인터럽트가 발생했습니다.</td></tr>
         <tr><td>INTERNAL_SERVER_ERROR</td><td>5505</td><td>Lock 해제 중 문제가 발생했습니다.</td></tr>
