@@ -2,7 +2,7 @@
 - 작업 단위별 이슈를 작성합니다.
 - 이슈별로 브런치 전략에 따라 브런치를 생성합니다.
 - 생성한 브런치로 이동해 작업을 진행합니다.
-- PR 을 작성하
+- PR 을 작성
 - 2명 이상 Approve
 - 스쿼시로 머지합니다.
 
@@ -37,14 +37,14 @@ develop / feat/user/signup   → 작업을 하고
 
 develop → master - > 배포
 
-재사용 때문에 브랜치 삭제하는게 맞다는 거로 
+재사용 이슈 때문에 브랜치 삭제
 
 - **Branch 이름 예시:**
     - `feature/product/create/#이슈번호`
     - `fix/product/create/#이슈번호`
     - `Initialize/coupon/#이슈번호`
 
-💡 fix나 refactor등등 로 할때도 같음
+💡 fix나 refactor등등으로 할때도 같음
 
 <br></br>
 
